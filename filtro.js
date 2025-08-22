@@ -7,9 +7,9 @@ const productos = [
   {nombre: "Bota azul", tipo: "bota", color: "azul", img: "./bota-azul.jpg"},
   {nombre: "Zapato rojo", tipo: "zapato", color: "rojo", img: "./zapato-rojo.jpg"}
 ]
-
-const li = document.getElementsByName("lista-de-productos")
-const $i = document.querySelector('.input');
+// se cambio el name por id como viene en el html
+const li = document.getElementById("lista-de-productos");
+const $i = document.getElementById("filtro");//se extrajo el input mediante id
 
 for (let i = 0; i < productos.length; i++) {
   var d = document.createElement("div")
@@ -27,8 +27,14 @@ for (let i = 0; i < productos.length; i++) {
 
   li.appendChild(d)
 }
-
-displayProductos(productos)
+//se modifico la posición antes de usarla
+const filtrado = (productos = [], texto) => {
+  return productos.filter(item =>
+    item.tipo.toLowerCase().includes(texto.toLowerCase()) ||
+    item.color.toLowerCase().includes(texto.toLowerCase())
+  );
+}
+//displayProductos(productos)
 const botonDeFiltro = document.querySelector("button");
 
 botonDeFiltro.onclick = function() {
@@ -38,7 +44,8 @@ botonDeFiltro.onclick = function() {
 
   const texto = $i.value;
   console.log(texto);
-  const productosFiltrados = filtrado(productos, texto );
+const productosFiltrados = filtrado(productos, texto );
+
 
   for (let i = 0; i < productosFiltrados.length; i++) {
     var d = document.createElement("div")
@@ -57,7 +64,3 @@ botonDeFiltro.onclick = function() {
     li.appendChild(d)
   }
 }
-
-const filtrado = (productos = [], texto) => {
-  return productos.filter(item => item.tipo.includes(texto) || item.color.includes(texto));
-}  
